@@ -196,3 +196,100 @@ vue/
     ```
     - keyword가 변경되면 콜백 함수가 실행되며, newValue는 변경 후 값, oldValue는 변경 전 값을 의미한다.
     - 주로 상태 변경에 따른 API 호출, 로그 출력, 데이터 저장 등에 사용
+<br><br>
+
+# Component와 데이터 흐름
+
+### Props
+- Props는 부모 컴포넌트에서 자식 컴포넌트로 데이터를 전달할 때 사용한다.
+- 부모에서는 일반 HTML Attribute처럼 값을 전달한다.
+    ```html
+    <MemberTable :members="filteredMembers" />
+    ```
+- 자식 컴포넌트의 `<script setup>`에서는 `defineProps()`로 받을 Props를 선언한다.
+    ```javascript
+        <script setup>
+        const props = defineProps({
+        members: {
+            type: Array,
+            required: true
+        }
+        })
+        </script>
+    ```
+- Props는 단방향 데이터 흐름을 따르므로 자식은 전달받은 데이터를 직접 변경하지 않는 것이 원칙이다.
+- 변경이 필요하면 emit()으로 부모에게 요청하고, 부모가 실제 데이터를 변경한다.
+
+### Component Event와 Emit
+- `emit()`은 자식 컴포넌트에서 발생한 이벤트와 데이터를 부모 컴포넌트에 전달할 때 사용한다.
+- 자식 컴포넌트의 `<script setup>`에서는 `defineEmits()`로 부모에게 전달할 이벤트를 선언한다.
+    ```javascript
+    const emit = defineEmits(['edit', 'delete'])
+    ```
+- 버튼을 클릭하면 delete 이벤트와 member.id를 부모에게 전달한다.
+    ```html
+    <button @click="emit('delete', member.id)">삭제</button>
+    ```
+- 부모는 @delete로 이벤트를 받아 removeMember(member.id)를 실행한다.
+    ```html
+    <MemberTable @delete="removeMember" />
+    ```
+
+### Lifecycle
+- 컴포넌트가 생성되고, 화면에 연결되고, 갱신되고, 제거되는 과정
+    ```text
+    컴포넌트 생성
+        ↓
+    마운트(Mount): DOM에 연결
+        ↓
+    업데이트(Update): 상태 변경에 따라 화면 갱신
+        ↓
+    언마운트(Unmount): DOM에서 제거
+    ```
+- 대표적으로 `onMounted()`는 Component가 DOM에 Mount된 뒤 실행할 작업을 등록한다.
+
+### Template Ref
+- 특정 DOM 요소나 자식 컴포넌트에 직접 접근할 때 사용
+    ```javascript
+    <script setup>
+    import { onMounted, ref } from 'vue'
+
+    const nameInput = ref(null)
+
+    onMounted(() => {
+    nameInput.value?.focus()
+    })
+    </script>
+
+    <template>
+    <input ref="nameInput" type="text">
+    </template>
+    ```
+    - ref(null) : DOM 요소를 참조할 변수 선언
+    - ref="nameInput" : 실제 DOM 요소와 변수 연결
+    - onMounted() : DOM 연결이 완료된 후 작업 실행
+    - focus() : 해당 입력 요소에 커서 이동
+    - ?. : 값이 null 또는 undefined가 아닐 때만 실행
+
+### Slot
+- 부모 컴포넌트에서 작성한 템플릿 내용을 자식 컴포넌트의 지정된 위치에 삽입할 때 사용
+    ```html
+    <!-- 자식 컴포넌트 (BaseSection.vue) -->
+    <template>
+        <section>
+            <slot></slot>
+        </section>
+    </template>
+    ```
+    ```html
+    <!-- 부모 컴포넌트 -->
+    <BaseSection>
+        <h2>회원 목록</h2>
+    </BaseSection>
+    ```
+    ```html
+    <!-- 최종 렌더링 결과 -->
+    <section>
+        <h2>회원 목록</h2>
+    </section>
+    ```
