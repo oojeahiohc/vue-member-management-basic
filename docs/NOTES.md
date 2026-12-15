@@ -95,3 +95,74 @@ vue/
 └── vite.config.js      -- Vite 설정 파일
 ```
 <br><br>
+
+# Template 문법
+- HTML을 기반으로 화면 구조를 작성하면서 Vue 상태와 연결하는 문법을 사용할 수 있다.
+### Interpolation
+- JavaScript 상태의 값을 Template에 문자열로 출력하는 방법
+    - 중괄호 두 개 `{{ }}` 문법을 사용
+    - JavaScript Expression도 사용할 수 있다.
+        ```JavaScript
+        <script setup>
+        const name = '홍길동'
+        </script>
+
+        <template>
+        <p>이름: {{ name }}</p>
+        <p>{{ name.toUpperCase() }}</p>
+        </template>
+        ```
+### Directive
+- DOM에 특정 동작을 적용하기 위해 제공하는 `v-`로 시작하는 문법
+    - 대표적인 Directive
+        ```
+        v-bind   HTML Attribute와 상태 연결, :로 줄여서 작성할 수 있다.
+        v-on     Event와 함수 연결, @로 줄여서 작성할 수 있다.
+        v-model  Form 입력값과 상태 연결
+        v-if     조건에 따른 렌더링
+        v-for    데이터 반복 렌더링
+        ```
+<br><br>
+
+# 반응형 상태
+### ref()
+- 값을 반응형 상태로 만들며 값을 담는 반응형 Ref 객체를 만든다.
+- `ref()`가 반환한 객체의 실제 값은 `.value`에 저장된다.
+- `<script setup>`의 JavaScript 코드에서 값을 읽거나 변경할 때는 .value를 사용한다.
+- Template에서는 Vue가 Ref의 값을 자동으로 꺼내서 처리하므로 .value를 붙이지 않는다.
+    ```javascript
+    <script setup>
+    import { ref } from 'vue';
+
+    const statusMessage = ref('회원 정보를 입력하세요.');
+    console.log(statusMessage.value);
+    </script>
+
+    <template>
+    <p>{{ statusMessage }}</p>
+    </template>
+    ```
+### reactive()
+- Object 자체를 반응형 Object로 만든다.
+- 주로 객체와 배열같은 JavaScript 객체 타입을 반응형 상태로 관리할 때 사용한다.
+    - 독립된 값에는 ref()를 주로 사용하지만, ref()에도 객체와 배열을 저장할 수 있다.
+- reactive()로 만든 객체는 `.value` 없이 Property에 직접 접근한다.
+    ```javascript
+    <script setup>
+    import { reactive } from 'vue';
+
+    const member = reactive({
+    name: '',
+    age: null,
+    region: '서울'
+    });
+
+    member.name = '홍길동';
+    member.age = 28;
+    </script>
+
+    <template>
+    <p>{{ member.name }}</p>
+    <p>{{ member.age }}</p>
+    </template>
+    ```
