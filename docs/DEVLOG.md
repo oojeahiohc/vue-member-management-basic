@@ -17,3 +17,11 @@
     @click      → 초기화 Button Event 처리
     ```
 2. `npm run dev` 실행 확인
+
+# 회원 목록과 메모리 CRUD [App.vue](../src/App.vue)
+```text
+Create  members Array에 Object 추가
+Read    members 또는 filteredMembers를 v-for로 출력
+Update  선택한 회원 Object의 Property 변경
+Delete  filter() 결과로 members Array 교체
+```
