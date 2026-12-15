@@ -293,3 +293,99 @@ vue/
         <h2>회원 목록</h2>
     </section>
     ```
+
+# Vue Router
+- URL에 따라 표시할 컴포넌트를 연결하고, 페이지 전체를 새로고침하지 않고 화면을 전환하는 기능을 제공한다.
+### 설치
+    ```bash
+    npm install vue-router
+    ```
+### Router 설정 [index.js](../src/router/index.js)
+
+### Router 등록 [main.js](../src/main.js)
+- `use(router)`를 통해 애플리케이션 전체에서 Router 기능을 사용할 수 있다.
+
+### RouterLink와 RouterView
+- `RouterLink`: 페이지 전체를 새로고침하지 않고 URL을 이동한다.
+- `RouterView`: 현재 URL에 연결된 컴포넌트가 표시될 위치
+    ```javascript
+    <template>
+        <header>
+            <h1>회원 관리 프로그램</h1>
+
+            <nav aria-label="주요 메뉴">
+            <ul>
+                <li>
+                <RouterLink to="/members">
+                    회원 목록
+                </RouterLink>
+                </li>
+                <li>
+                <RouterLink to="/members/new">
+                    회원 등록
+                </RouterLink>
+                </li>
+            </ul>
+            </nav>
+        </header>
+
+        <main>
+            <RouterView />
+        </main>
+    </template>
+    ```
+### Dynamic Route
+- URL의 일부를 동적으로 받을 때 사용한다.
+    ```javascript
+    {
+    path: '/members/:id',
+    component: MemberDetailView
+    }
+    ```
+    - /members/1, /members/2 등의 URL을 하나의 경로 설정으로 처리할 수 있다.
+
+### useRoute()와 useRouter()
+- `useRoute()`: 현재 URL의 경로 및 파라미터 정보를 가져올 때 사용한다.
+    ```javascript
+    <script setup>
+    import { useRoute } from 'vue-router'
+
+    const route = useRoute()
+
+    console.log(route.params.id)
+    </script>
+    ```
+- `useRouter()`: JavaScript 코드에서 화면을 이동할 때 사용한다.
+    ```javascript
+    <script setup>
+    import { useRouter } from 'vue-router'
+
+    const router = useRouter()
+
+    function goToList() {
+    router.push('/members')
+    }
+    </script>
+    ```
+    - 주로 등록, 수정, 삭제 등의 작업이 완료된 후 화면을 이동할 때 사용
+
+### Composable
+- Composition API를 활용한 반응형 상태와 로직을 함수로 분리하여 재사용하는 방법
+    - 예를 들어 여러 View에서 회원 ID를 숫자로 변환하는 로직이 반복 된다면 함수로 분리할 수 있다.
+    ```javascript
+    // src/composables/useMemberRoute.js
+    import { computed } from 'vue'
+    import { useRoute } from 'vue-router'
+
+    export function useMemberRoute() {
+    const route = useRoute()
+
+    const memberId = computed(() => {
+        return Number(route.params.id)
+    })
+
+    return {
+        memberId
+    }
+    }
+    ```
