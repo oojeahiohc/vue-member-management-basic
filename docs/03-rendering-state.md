@@ -197,7 +197,7 @@
 ---
 <br><br>
 
-# 03. 회원 목록과 CRUD [App.vue](../src/App.vue)
+# 03. 회원 목록과 CRUD [App.vue](../frontend/src/App.vue)
 - 회원 입력 Form을 회원 Array와 연결
 - 아직 Server나 Database를 사용하지 않는다.
 ```html

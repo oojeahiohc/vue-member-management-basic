@@ -172,7 +172,7 @@
     └── App.vue
     ```
 
-- [MemberTable.vue](../src/components/MemberTable.vue)
+- [MemberTable.vue](../frontend/src/components/MemberTable.vue)
     - 부모에게서 회원 목록을 Props로 받고 수정과 삭제 동작을 Event로 전달한다.
     ```html
     <script setup>
@@ -224,7 +224,7 @@
     </template>
     ```
 
-- [MemberForm.vue](../src/components/MemberForm.vue)
+- [MemberForm.vue](../frontend/src/components/MemberForm.vue)
     - 수정 대상 회원을 Prop으로 받는다.
     ```html
     <script setup>
@@ -332,7 +332,7 @@
     </template>
     ```
 
-- [App.vue](../src/App.vue)
+- [App.vue](../frontend/src/App.vue)
     - 회원 목록과 수정 대상을 관리한다.
     ```html
     <script setup>

@@ -115,14 +115,14 @@ npm install vue-router
     └── main.js
     ```
     - Component는 여러 화면에서 재사용할 UI 단위이고, View는 특정 Route에 연결되는 화면 단위로 구분한다.
-- [index.js](../src/router/index.js)
+- [index.js](../frontend/src/router/index.js)
     - Router 설정
-- [main.js](../src/main.js)
+- [main.js](../frontend/src/main.js)
     - Router 등록
     - `use(router)`를 통해 애플리케이션 전체에서 Router 기능을 사용할 수 있다.
-- [App.vue](../src/App.vue)
+- [App.vue](../frontend/src/App.vue)
     - 공통 화면 구조와 메뉴를 제공하고, URL에 따라 각 View를 표시하는 역할만 담당하도록 단순화한다.
-- [MemberListView.vue](../src/views/MemberListView.vue)
+- [MemberListView.vue](../frontend/src/views/MemberListView.vue)
     - Router 동작 확인을 위해 임시 데이터 사용
     ```html
     <script setup>
@@ -175,7 +175,7 @@ npm install vue-router
         </section>
     </template>
     ```
-- [MemberCreateView.vue](../src/views/MemberCreateView.vue)
+- [MemberCreateView.vue](../frontend/src/views/MemberCreateView.vue)
     - 실제 저장 처리는 이후에 적용
     ```html
     <script setup>
@@ -192,7 +192,7 @@ npm install vue-router
     </template>
     ```
 
-- [MemberDetailView.vue](../src/views/MemberDetailView.vue)
+- [MemberDetailView.vue](../frontend/src/views/MemberDetailView.vue)
     ```html
     <script setup>
     import { useRoute } from 'vue-router'
@@ -211,7 +211,7 @@ npm install vue-router
     </template>
     ```
 
-- [MemberEditView.vue](../src/views/MemberEditView.vue)
+- [MemberEditView.vue](../frontend/src/views/MemberEditView.vue)
     ```html
     <script setup>
     import { useRoute } from 'vue-router'
@@ -231,5 +231,5 @@ npm install vue-router
     </template>
     ```
 
-- [NotFoundView.vue](../src/views/NotFoundView.vue)
+- [NotFoundView.vue](../frontend/src/views/NotFoundView.vue)
     - 정의되지 않은 URL에 대한 404 화면

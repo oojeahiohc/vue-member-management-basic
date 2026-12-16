@@ -146,7 +146,7 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
 ---
 <br><br>
 
-# 02. 회원 입력 Form과 반응형 상태 [App.vue](../src/App.vue)
+# 02. 회원 입력 Form과 반응형 상태 [App.vue](../frontend/src/App.vue)
 - 사용자의 입력을 상태에 저장하고, Event에 따라 상태를 변경하며, 현재 입력값을 화면에서 확인하는 것까지 구현
 - 상태와 함수 작성 및 Template 작성
 

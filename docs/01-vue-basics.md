@@ -118,7 +118,7 @@ vue/
 ---
 <br><br>
 
-# 01. 프로그램 시작 화면 [App.vue](../src/App.vue)
+# 01. 프로그램 시작 화면 [App.vue](../frontend/src/App.vue)
 - App.vue에 기본 예제 Component를 import하는 코드와 예제 Template가 있다면 제거
 - 사용하지 않는 src/components의 예제 Component와 src/assets의 예제 Resource가 있다면 삭제
 - `<template>` 에 Semantic HTML 구조만 작성

@@ -92,7 +92,7 @@ Vue는 HTTP Request를 보내고 Backend가 처리한 결과를 Response로 받�
 
 # 06. REST API
 - 모든 API 함수에서 Server 주소를 반복하지 않도록 Axios 인스턴스를 만든다.
-    - [http.js](../src/api/http.js)
+    - [http.js](../frontend/src/api/http.js)
     ```javascript
     // 공통 API 주소로 Axios 인스턴스를 만든다.
     import axios from 'axios'
@@ -105,7 +105,7 @@ Vue는 HTTP Request를 보내고 Backend가 처리한 결과를 Response로 받�
     export default http
     ```
 - Vite Environment Variable
-    - [.env](../.env)
+    - [.env](../frontend/.env)
     ```text
     VITE_API_BASE_URL=서버 주소
     ```
@@ -122,7 +122,7 @@ Vue는 HTTP Request를 보내고 Backend가 처리한 결과를 Response로 받�
     ├── App.vue
     └── main.js
     ```
-    - [memberApi.js](../src/api/memberApi.js)
+    - [memberApi.js](../frontend/src/api/memberApi.js)
     ```javascript
     // 회원 요청을 함수로 나눈다. 서버에서 받은 회원 번호는 member_id로 읽는다.
     import http from './http'
@@ -155,7 +155,7 @@ Vue는 HTTP Request를 보내고 Backend가 처리한 결과를 Response로 받�
     Error    Request 실패
     Empty    Request 성공, Data 없음
     ```
-    - [MemberListView.vue](../src/views/MemberListView.vue)
+    - [MemberListView.vue](../frontend/src/views/MemberListView.vue)
     ```html
     <script setup>
     import { onMounted, ref } from 'vue'
@@ -256,7 +256,7 @@ Vue는 HTTP Request를 보내고 Backend가 처리한 결과를 Response로 받�
     - 아직 Backend가 만들어지지 않았기 때문에 Request는 실패한다.
 - 상세 화면 API 구조
     - Route Parameter를 이용해 한 명의 회원을 조회한다.
-    - [MemberDetailView.vue](../src/views/MemberDetailView.vue)
+    - [MemberDetailView.vue](../frontend/src/views/MemberDetailView.vue)
     ```html
     <script setup>
     import { onMounted, ref } from 'vue'
