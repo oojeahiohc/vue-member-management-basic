@@ -7,20 +7,20 @@
         <header>
             <h1>회원 관리 프로그램</h1>
             <nav aria-label="주요 메뉴">
-            <ul>
-                <li><a href="#member-list">회원 목록</a></li>
-                <li><a href="#member-form">회원 등록</a></li>
-            </ul>
+                <ul>
+                    <li><a href="#member-list">회원 목록</a></li>
+                    <li><a href="#member-form">회원 등록</a></li>
+                </ul>
             </nav>
         </header>
         <main>
             <section id="member-list">
-            <h2>회원 목록</h2>
-            <p>등록된 회원을 표시할 영역입니다.</p>
+                <h2>회원 목록</h2>
+                <p>등록된 회원을 표시할 영역입니다.</p>
             </section>
             <section id="member-form">
-            <h2>회원 등록</h2>
-            <p>회원 등록 Form을 작성할 영역입니다.</p>
+                <h2>회원 등록</h2>
+                <p>회원 등록 Form을 작성할 영역입니다.</p>
             </section>
         </main>
         <footer>
@@ -36,30 +36,31 @@
 1. 상태와 함수 작성 및 Template 작성
     ```html
     <script setup>
-        import { reactive, ref } from 'vue'
+    import { reactive, ref } from 'vue'
 
-        const statusMessage = ref('회원 정보를 입력하세요.')
+    const statusMessage = ref('회원 정보를 입력하세요.')
 
-        const member = reactive({
-            name: '',
-            age: null,
-            gender: '남성',
-            region: '대구'
-        })
+    const member = reactive({
+        name: '',
+        age: null,
+        gender: '남성',
+        region: '대구'
+    })
 
-        function submitMember() {
-            statusMessage.value = `${member.name} 회원 정보를 확인했습니다.`
-        }
+    function submitMember() {
+        statusMessage.value = `${member.name} 회원 정보를 확인했습니다.`
+    }
 
-        function resetForm() {
-            member.name = ''
-            member.age = null
-            member.gender = '남성'
-            member.region = '대구'
+    function resetForm() {
+        member.name = ''
+        member.age = null
+        member.gender = '남성'
+        member.region = '대구'
 
-            statusMessage.value = '회원 정보를 입력하세요.'
-        }
+        statusMessage.value = '회원 정보를 입력하세요.'
+    }
     </script>
+
     <template>
         <header>
             <h1>회원 관리 프로그램</h1>
@@ -67,56 +68,57 @@
 
         <main>
             <section aria-labelledby="member-form-title">
-            <h2 id="member-form-title">회원 등록</h2>
-            <form @submit.prevent="submitMember">
-                <fieldset>
-                <legend>회원 정보</legend>
-                <p>
-                    <label for="member-name">회원 이름</label>
-                    <input id="member-name" v-model.trim="member.name" type="text" required>
-                </p>
-                <p>
-                    <label for="member-age">나이</label>
-                    <input id="member-age" v-model.number="member.age" type="number" required>
-                </p>
+                <h2 id="member-form-title">회원 등록</h2>
+                <form @submit.prevent="submitMember">
+                    <fieldset>
+                        <legend>회원 정보</legend>
+                        <p>
+                            <label for="member-name">회원 이름</label>
+                            <input id="member-name" v-model.trim="member.name" type="text" required>
+                        </p>
+                        <p>
+                            <label for="member-age">나이</label>
+                            <input id="member-age" v-model.number="member.age" type="number" required>
+                        </p>
 
-                <p>
-                    <label for="member-gender">성별</label>
-                    <select id="member-gender" v-model="member.gender">
-                    <option value="남성">남성</option>
-                    <option value="여성">여성</option>
-                    </select>
-                </p>
+                        <p>
+                            <label for="member-gender">성별</label>
+                            <select id="member-gender" v-model="member.gender">
+                                <option value="남성">남성</option>
+                                <option value="여성">여성</option>
+                            </select>
+                        </p>
 
-                <p>
-                    <label for="member-region">지역</label>
-                    <select id="member-region" v-model="member.region">
-                    <option value="서울">서울</option>
-                    <option value="대구">대구</option>
-                    <option value="대전">대전</option>
-                    </select>
-                </p>
-                </fieldset>
+                        <p>
+                            <label for="member-region">지역</label>
+                            <select id="member-region" v-model="member.region">
+                                <option value="서울">서울</option>
+                                <option value="대구">대구</option>
+                                <option value="대전">대전</option>
+                            </select>
+                        </p>
+                    </fieldset>
 
-                <button type="submit" :disabled="member.name === '' || member.age === null || member.age === ''">
-                    입력 확인
-                </button>
-                <button type="button" @click="resetForm">초기화</button>
-            </form>
-            <p>{{ statusMessage }}</p>
+                    <button type="submit" :disabled="member.name === '' || member.age === null || member.age === ''">
+                        입력 확인
+                    </button>
+                    <button type="button" @click="resetForm">초기화</button>
+                </form>
+                <p>{{ statusMessage }}</p>
             </section>
+
             <section aria-labelledby="member-preview-title">
-            <h2 id="member-preview-title">입력 내용</h2>
-            <dl>
-                <dt>회원 이름</dt>
-                <dd>{{ member.name }}</dd>
-                <dt>나이</dt>
-                <dd>{{ member.age }}</dd>
-                <dt>성별</dt>
-                <dd>{{ member.gender }}</dd>
-                <dt>지역</dt>
-                <dd>{{ member.region }}</dd>
-            </dl>
+                <h2 id="member-preview-title">입력 내용</h2>
+                <dl>
+                    <dt>회원 이름</dt>
+                    <dd>{{ member.name }}</dd>
+                    <dt>나이</dt>
+                    <dd>{{ member.age }}</dd>
+                    <dt>성별</dt>
+                    <dd>{{ member.gender }}</dd>
+                    <dt>지역</dt>
+                    <dd>{{ member.region }}</dd>
+                </dl>
             </section>
         </main>
     </template>
@@ -459,55 +461,51 @@ function removeMember(id) {
     - 부모에게서 회원 목록을 Props로 받고 수정과 삭제 동작을 Event로 전달한다.
     ```html
     <script setup>
-        // 부모 컴포넌트에서 전달받을 Props 선언
-        defineProps({
-            members: {
-                type: Array,
-                required: true
-            }
-        })
+    // 부모 컴포넌트에서 전달받을 Props 선언
+    defineProps({
+        members: {
+            type: Array,
+            required: true
+        }
+    })
 
-        // 부모 컴포넌트에 전달할 이벤트 선언
-        const emit = defineEmits(['edit', 'delete'])
+    // 부모 컴포넌트에 전달할 이벤트 선언
+    const emit = defineEmits(['edit', 'delete'])
     </script>
 
     <template>
-    <!-- Props로 전달받은 회원 목록이 비어 있으면 안내 메시지 출력 -->
-    <p v-if="members.length === 0">검색 결과가 없습니다.</p>
-    <table v-else>
-        <caption>회원 목록</caption>
-        <thead>
-        <tr>
-            <th scope="col">번호</th>
-            <th scope="col">회원 이름</th>
-            <th scope="col">나이</th>
-            <th scope="col">성별</th>
-            <th scope="col">지역</th>
-            <th scope="col">관리</th>
-        </tr>
-        </thead>
-        <tbody>
-        <!-- Props로 전달받은 members 배열을 반복하여 출력 -->
-        <tr v-for="member in members" :key="member.id">
-            <td>{{ member.id }}</td>
-            <td>{{ member.name }}</td>
-            <td>{{ member.age }}</td>
-            <td>{{ member.gender }}</td>
-            <td>{{ member.region }}</td>
-            <td>
-            <!-- 부모에게 edit 이벤트와 선택한 회원 객체 전달 -->
-            <button type="button" @click="emit('edit', member)">
-                수정
-            </button>
+        <!-- Props로 전달받은 회원 목록이 비어 있으면 안내 메시지 출력 -->
+        <p v-if="members.length === 0">검색 결과가 없습니다.</p>
+        <table v-else>
+            <caption>회원 목록</caption>
+            <thead>
+                <tr>
+                    <th scope="col">번호</th>
+                    <th scope="col">회원 이름</th>
+                    <th scope="col">나이</th>
+                    <th scope="col">성별</th>
+                    <th scope="col">지역</th>
+                    <th scope="col">관리</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Props로 전달받은 members 배열을 반복하여 출력 -->
+                <tr v-for="member in members" :key="member.id">
+                    <td>{{ member.id }}</td>
+                    <td>{{ member.name }}</td>
+                    <td>{{ member.age }}</td>
+                    <td>{{ member.gender }}</td>
+                    <td>{{ member.region }}</td>
+                    <td>
+                        <!-- 부모에게 edit 이벤트와 선택한 회원 객체 전달 -->
+                        <button type="button" @click="emit('edit', member)">수정</button>
 
-            <!-- 부모에게 delete 이벤트와 선택한 회원 번호 전달 -->
-            <button type="button" @click="emit('delete', member.id)">
-                삭제
-            </button>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+                        <!-- 부모에게 delete 이벤트와 선택한 회원 번호 전달 -->
+                        <button type="button" @click="emit('delete', member.id)">삭제</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
     </template>
     ```
 
@@ -516,6 +514,7 @@ function removeMember(id) {
     ```html
     <script setup>
     import { onMounted, reactive, ref, watch } from 'vue'
+
     // 부모 컴포넌트에서 전달받을 Props 선언
     const props = defineProps({
         member: {
@@ -523,10 +522,13 @@ function removeMember(id) {
             default: null // 전달받은 값이 없으면 등록 상태
         }
     })
+
     // 부모 컴포넌트에 전달할 이벤트 선언
     const emit = defineEmits(['submit', 'cancel'])
+
     // Template Ref로 회원 이름 입력 요소를 참조할 변수 선언
     const nameInput = ref(null)
+
     // 부모의 Props를 직접 변경하지 않도록 별도의 Form 입력 상태 관리
     const form = reactive({
         name: '',
@@ -535,18 +537,18 @@ function removeMember(id) {
         region: '대구'
     })
 
-    watch(() => props.member,
+    watch(
+        () => props.member,
         (value) => {
             // 회원 객체가 있으면 해당 정보를 복사하고 없으면 기본값 설정
             form.name = value?.name ?? ''
             form.age = value?.age ?? null
-            form.gender =
-            value?.gender ?? '남성'
-            form.region =
-            value?.region ?? '대구'
+            form.gender = value?.gender ?? '남성'
+            form.region = value?.region ?? '대구'
         },
         { immediate: true } // 초기 Render 시에도 Prop값을 Form에 반영한다.
     )
+
     // Lifecycle Hook: 컴포넌트가 DOM에 마운트된 후 실행
     onMounted(() => {
         nameInput.value?.focus() // 회원 이름 입력창으로 포커스 이동
@@ -559,6 +561,7 @@ function removeMember(id) {
             nameInput.value?.focus()
             return
         }
+
         // 부모에게 submit 이벤트와 입력한 회원 객체 전달
         emit('submit', {
             name: form.name,
@@ -573,47 +576,43 @@ function removeMember(id) {
         <!-- Form의 기본 Submit 동작을 막고 submitForm 함수 실행 -->
         <form @submit.prevent="submitForm">
             <fieldset>
-            <!-- Props로 전달받은 회원 객체 존재 여부에 따라 제목 변경 -->
-            <legend>
-                {{ member ? '회원 수정' : '회원 등록' }}
-            </legend>
+                <!-- Props로 전달받은 회원 객체 존재 여부에 따라 제목 변경 -->
+                <legend>{{ member ? '회원 수정' : '회원 등록' }}</legend>
 
-            <p>
-                 <!-- ref="nameInput"으로 실제 DOM 요소와 변수 연결 -->
-                <label for="member-name">회원 이름</label>
-                <input id="member-name" ref="nameInput"
-                v-model.trim="form.name" type="text" required>
-            </p>
+                <p>
+                    <!-- ref="nameInput"으로 실제 DOM 요소와 변수 연결 -->
+                    <label for="member-name">회원 이름</label>
+                    <input id="member-name" ref="nameInput" v-model.trim="form.name" type="text" required>
+                </p>
 
-            <p>
-                <label for="member-age">나이</label>
-                <input id="member-age" v-model.number="form.age"
-                type="number" required>
-            </p>
+                <p>
+                    <label for="member-age">나이</label>
+                    <input id="member-age" v-model.number="form.age" type="number" required>
+                </p>
 
-            <p>
-                <label for="member-gender">성별</label>
-                <select id="member-gender" v-model="form.gender">
-                <option value="남성">남성</option>
-                <option value="여성">여성</option>
-                </select>
-            </p>
+                <p>
+                    <label for="member-gender">성별</label>
+                    <select id="member-gender" v-model="form.gender">
+                        <option value="남성">남성</option>
+                        <option value="여성">여성</option>
+                    </select>
+                </p>
 
-            <p>
-                <label for="member-region">지역</label>
-                <select id="member-region" v-model="form.region">
-                <option value="서울">서울</option>
-                <option value="대구">대구</option>
-                <option value="대전">대전</option>
-                </select>
-            </p>
+                <p>
+                    <label for="member-region">지역</label>
+                    <select id="member-region" v-model="form.region">
+                        <option value="서울">서울</option>
+                        <option value="대구">대구</option>
+                        <option value="대전">대전</option>
+                    </select>
+                </p>
             </fieldset>
+
             <!-- Props로 전달받은 회원 객체 존재 여부에 따라 Button 문구 변경 -->
             <button type="submit">{{ member ? '수정' : '등록' }}</button>
+
             <!-- 수정 상태에서만 표시하며 클릭하면 부모에게 cancel 이벤트 전달 -->
-            <button v-if="member" type="button" @click="emit('cancel')">
-                수정 취소
-            </button>
+            <button v-if="member" type="button" @click="emit('cancel')">수정 취소</button>
         </form>
     </template>
     ```
@@ -622,69 +621,69 @@ function removeMember(id) {
     - 회원 목록과 수정 대상을 관리한다.
     ```html
     <script setup>
-        import { computed, ref } from 'vue'
+    import { computed, ref } from 'vue'
 
-        import MemberForm from './components/MemberForm.vue'
-        import MemberTable from './components/MemberTable.vue'
+    import MemberForm from './components/MemberForm.vue'
+    import MemberTable from './components/MemberTable.vue'
 
-        // 회원 목록을 관리하는 반응형 상태
-        const members = ref([
-            { id: 1, name: '홍길동', age: 28, gender: '남성', region: '대구' },
-            { id: 2, name: '김철수', age: 31, gender: '남성', region: '대전' }
-        ])
+    // 회원 목록을 관리하는 반응형 상태
+    const members = ref([
+        { id: 1, name: '홍길동', age: 28, gender: '남성', region: '대구' },
+        { id: 2, name: '김철수', age: 31, gender: '남성', region: '대전' }
+    ])
 
-        const nextId = ref(3)           // 새 회원에게 부여할 번호
-        const editingMember = ref(null) // 수정 중인 회원 객체, null이면 등록 상태
-        const keyword = ref('')         // 검색어
+    const nextId = ref(3)           // 새 회원에게 부여할 번호
+    const editingMember = ref(null) // 수정 중인 회원 객체, null이면 등록 상태
+    const keyword = ref('')         // 검색어
 
-        // 검색어에 따라 자식 컴포넌트에 전달할 회원 목록 계산
-        const filteredMembers = computed(() => {
-            const value = keyword.value.trim()
+    // 검색어에 따라 자식 컴포넌트에 전달할 회원 목록 계산
+    const filteredMembers = computed(() => {
+        const value = keyword.value.trim()
 
-            // 검색어가 없으면 전체 회원 반환
-            if (value === '') {
-                return members.value
-            }
-
-            // 이름에 검색어가 포함된 회원만 반환
-            return members.value.filter(member => member.name.includes(value))
-        })
-
-        // MemberForm에서 submit 이벤트로 전달받은 회원 정보 저장
-        function saveMember(form) {
-            if (editingMember.value === null) {
-                // 회원 등록
-                members.value.push({
-                    id: nextId.value++, // 현재 번호를 부여한 후 1 증가
-                    ...form             // form 객체의 Property 복사
-                })
-            } else {
-                // 회원 수정: form 객체의 Property를 기존 회원 객체에 복사
-                Object.assign(editingMember.value, form)
-            }
-
-            editingMember.value = null // 등록 상태로 전환
+        // 검색어가 없으면 전체 회원 반환
+        if (value === '') {
+            return members.value
         }
 
-        // MemberTable에서 edit 이벤트로 전달받은 회원 객체 저장
-        function startEdit(member) {
-            editingMember.value = member
+        // 이름에 검색어가 포함된 회원만 반환
+        return members.value.filter(member => member.name.includes(value))
+    })
+
+    // MemberForm에서 submit 이벤트로 전달받은 회원 정보 저장
+    function saveMember(form) {
+        if (editingMember.value === null) {
+            // 회원 등록
+            members.value.push({
+                id: nextId.value++, // 현재 번호를 부여한 후 1 증가
+                ...form             // form 객체의 Property 복사
+            })
+        } else {
+            // 회원 수정: form 객체의 Property를 기존 회원 객체에 복사
+            Object.assign(editingMember.value, form)
         }
 
-        // MemberTable에서 delete 이벤트로 전달받은 회원 번호로 삭제
-        function removeMember(id) {
-            if (!confirm('삭제하시겠습니까?')) {
-                return
-            }
+        editingMember.value = null // 등록 상태로 전환
+    }
 
-            // 삭제할 회원을 제외한 새로운 배열로 교체
-            members.value = members.value.filter(member => member.id !== id)
+    // MemberTable에서 edit 이벤트로 전달받은 회원 객체 저장
+    function startEdit(member) {
+        editingMember.value = member
+    }
 
-            // 수정 중인 회원이 삭제되면 등록 상태로 전환
-            if (editingMember.value?.id === id) {
-                editingMember.value = null
-            }
+    // MemberTable에서 delete 이벤트로 전달받은 회원 번호로 삭제
+    function removeMember(id) {
+        if (!confirm('삭제하시겠습니까?')) {
+            return
         }
+
+        // 삭제할 회원을 제외한 새로운 배열로 교체
+        members.value = members.value.filter(member => member.id !== id)
+
+        // 수정 중인 회원이 삭제되면 등록 상태로 전환
+        if (editingMember.value?.id === id) {
+            editingMember.value = null
+        }
+    }
     </script>
 
     <template>
@@ -762,13 +761,112 @@ function removeMember(id) {
     - 공통 화면 구조와 메뉴를 제공하고, URL에 따라 각 View를 표시하는 역할만 담당하도록 단순화한다.
 - [MemberListView.vue](../src/views/MemberListView.vue)
     - Router 동작 확인을 위해 임시 데이터 사용
+    ```html
+    <script setup>
+    // 임시 회원 목록의 번호로 상세 화면 링크를 만든다.
+    const members = [
+        {
+            id: 1,
+            name: '홍길동',
+            age: 28,
+            gender: '남성',
+            region: '대구'
+        },
+        {
+            id: 2,
+            name: '김철수',
+            age: 31,
+            gender: '남성',
+            region: '대전'
+        }
+    ]
+    </script>
 
+    <template>
+        <section aria-labelledby="member-list-title">
+            <h2 id="member-list-title">회원 목록</h2>
+
+            <table>
+                <caption>회원 목록</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">번호</th>
+                        <th scope="col">이름</th>
+                        <th scope="col">나이</th>
+                        <th scope="col">성별</th>
+                        <th scope="col">지역</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="member in members" :key="member.id">
+                        <td>{{ member.id }}</td>
+                        <td>
+                            <RouterLink :to="'/members/' + member.id">{{ member.name }}</RouterLink>
+                        </td>
+                        <td>{{ member.age }}</td>
+                        <td>{{ member.gender }}</td>
+                        <td>{{ member.region }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </template>
+    ```
 - [MemberCreateView.vue](../src/views/MemberCreateView.vue)
     - 실제 저장 처리는 이후에 적용
+    ```html
+    <script setup>
+    import MemberForm from '../components/MemberForm.vue'
+    </script>
+
+    <template>
+        <section aria-labelledby="member-create-title">
+            <h2 id="member-create-title">회원 등록</h2>
+
+            <!-- 등록 화면에 입력 폼을 표시한다. 저장은 API 연결 단계에서 구현한다. -->
+            <MemberForm />
+        </section>
+    </template>
+    ```
 
 - [MemberDetailView.vue](../src/views/MemberDetailView.vue)
+    ```html
+    <script setup>
+    import { useRoute } from 'vue-router'
+
+    // 현재 경로의 회원 번호를 상세 화면과 수정 링크에 사용한다.
+    const route = useRoute()
+    </script>
+
+    <template>
+        <article>
+            <h2>회원 상세</h2>
+            <p>회원 번호: {{ route.params.id }}</p>
+
+            <RouterLink :to="'/members/' + route.params.id + '/edit'">수정</RouterLink>
+        </article>
+    </template>
+    ```
 
 - [MemberEditView.vue](../src/views/MemberEditView.vue)
+    ```html
+    <script setup>
+    import { useRoute } from 'vue-router'
+    import MemberForm from '../components/MemberForm.vue'
+
+    // 수정할 번호와 폼을 표시한다. 회원 조회는 API 연결 단계에서 구현한다.
+    const route = useRoute()
+    </script>
+
+    <template>
+        <section>
+            <h2>회원 수정</h2>
+            <p>수정할 회원 번호: {{ route.params.id }}</p>
+
+            <MemberForm />
+        </section>
+    </template>
+    ```
 
 - [NotFoundView.vue](../src/views/NotFoundView.vue)
     - 정의되지 않은 URL에 대한 404 화면
