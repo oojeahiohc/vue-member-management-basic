@@ -1,4 +1,4 @@
-# 1. 프로그램 시작 화면 [App.vue](../src/App.vue)
+# 01. 프로그램 시작 화면 [App.vue](../src/App.vue)
 1. App.vue에 기본 예제 Component를 import하는 코드와 예제 Template가 있다면 제거
 2. 사용하지 않는 src/components의 예제 Component와 src/assets의 예제 Resource가 있다면 삭제
 3. `<template>` 에 Semantic HTML 구조만 작성
@@ -31,7 +31,7 @@
 4. `npm run dev` 실행 확인
 <br><br>
 
-# 2. 회원 입력 Form과 반응형 상태 [App.vue](../src/App.vue)
+# 02. 회원 입력 Form과 반응형 상태 [App.vue](../src/App.vue)
 - 사용자의 입력을 상태에 저장하고, Event에 따라 상태를 변경하며, 현재 입력값을 화면에서 확인하는 것까지 구현
 1. 상태와 함수 작성 및 Template 작성
     ```html
@@ -134,7 +134,7 @@
 2. `npm run dev` 실행 확인
 <br><br>
 
-# 3. 회원 목록과 CRUD [App.vue](../src/App.vue)
+# 03. 회원 목록과 CRUD [App.vue](../src/App.vue)
 - 회원 입력 Form을 회원 Array와 연결
 - 아직 Server나 Database를 사용하지 않는다.
 ```html
@@ -445,7 +445,7 @@ function removeMember(id) {
     ```
 <br><br>
 
-# 4. 회원 Form과 Table Component 분리
+# 04. 회원 Form과 Table Component 분리
 - src/components
     ```text
     src/
@@ -734,7 +734,7 @@ function removeMember(id) {
     ```
 <br><br>
 
-# 5. Router
+# 05. Router
 - View 구조 만들기
     ```text
     src/

@@ -1,4 +1,5 @@
-# Vue
+# 01. Vue의 기본 개념과 Vite 프로젝트 구조
+### Vue
 ```text
 웹 사용자 인터페이스를 만들기 위한 JavaScript Framework
 HTML, CSS, JavaScript를 기반으로 화면을 구성하고, 화면에서 사용하는 데이터를 상태(State)로 관리한다.
@@ -9,9 +10,8 @@ HTML, CSS, JavaScript를 기반으로 화면을 구성하고, 화면에서 사�
 - 반응성: 데이터의 변경을 Vue가 감지하여 관련 화면을 자동으로 갱신하는 기능
 ### Component
 - 화면의 특정 부분과 그 부분에서 사용하는 데이터와 동작을 하나의 단위로 묶은 것
-<br><br>
 
-# Vue 구조
+### Vue 구조
 - Vue 프로젝트에서는 일반적으로 .vue 확장자를 사용하는 Single-File Component(SFC)를 사용한다.
     - SFC: 하나의 Component에 필요한 JavaScript Logic, HTML 기반 화면 구조, CSS를 하나의 .vue 파일에 작성하는 형식이다.
 - *.vue 구조
@@ -34,19 +34,17 @@ HTML, CSS, JavaScript를 기반으로 화면을 구성하고, 화면에서 사�
     - `<script setup>`
         - JavaScript Logic을 작성하는 영역
         - SFC에서 Composition API를 간결하게 작성하기 위한 문법
-        ### Composition API
+        #### Composition API
         - Vue의 상태와 Logic을 구성하는 API(Vue에서는 Component Logic을 작성하는 방법으로 Options API와 Composition API를 제공한다.)
         - Vue Component의 상태와 동작을 ref(), reactive(), computed(), watch(), onMounted() 같은 함수들을 사용하여 구성하는 API 방식
     - `<style>`
         - CSS를 작성하는 영역
-<br><br>
 
-# Vite
+### Vite
 - Vue 프로젝트를 실행할 개발 서버와 배포용 파일을 만드는 Build 기능을 제공하는 Build Tool
-<br><br>
 
-# Vue 프로젝트 생성
-### 개발 환경 구성
+### Vue 프로젝트 생성
+#### 개발 환경 구성
 - Node.js 설치: Vue 개발 서버와 빌드 도구 등을 실행하는 데 사용
 - npm: Vue와 필요한 라이브러리를 설치하고 프로젝트 관련 명령어를 실행하는 데 사용
     - 버전 확인
@@ -55,7 +53,7 @@ HTML, CSS, JavaScript를 기반으로 화면을 구성하고, 화면에서 사�
         npm --version
         ```
 
-### 프로젝트 생성
+#### 프로젝트 생성
 - 기존 파일과의 충돌을 방지하기 위해 빈 디렉터리에서 실행
 1. 현재 디렉터리에서 프로젝트 생성
     ```bash
@@ -90,11 +88,10 @@ HTML, CSS, JavaScript를 기반으로 화면을 구성하고, 화면에서 사�
     ```
 9. App.vue 작성
     - `<template>`에 HTML 구조만 작성 후 화면을 확인한다.
-<br><br>
 
-# Vite 기반 Vue 프로젝트 구조 및 실행 흐름
+### Vite 기반 Vue 프로젝트 구조 및 실행 흐름
 
-### 프로젝트 구조
+#### 프로젝트 구조
 ```text
 vue/
 ├── public/             -- 정적 Resource를 관리하는 디렉터리
@@ -110,20 +107,20 @@ vue/
 └── vite.config.js      -- Vite 설정 파일
 ```
 
-### 실행 흐름
+#### 실행 흐름
 1. `index.html`에서 `main.js` 실행
 2. `main.js`에서 Vue Application 생성
 3. 생성한 Application을 `index.html`의 #app에 연결
 ```text
 브라우저 → index.html → src/main.js → createApp(App) → mount('#app') → App.vue → 화면 출력
 ```
----
----
 <br><br>
 
-# Template 문법
+# 02. Template 문법과 반응형 상태
+### Template 문법
 - HTML을 기반으로 화면 구조를 작성하면서 Vue 상태와 연결하는 문법을 사용할 수 있다.
-### Interpolation
+
+#### Interpolation
 - JavaScript 상태의 값을 Template에 문자열로 출력하는 방법
     - 중괄호 두 개 `{{ }}` 문법을 사용
     - JavaScript Expression도 사용할 수 있다.
@@ -137,7 +134,8 @@ vue/
             <p>{{ name.toUpperCase() }}</p>
         </template>
         ```
-### Directive
+
+#### Directive
 - DOM에 특정 동작을 적용하기 위해 제공하는 `v-`로 시작하는 문법
     - 대표적인 Directive
         ```text
@@ -147,19 +145,18 @@ vue/
         v-if     조건에 따른 렌더링
         v-for    데이터 반복 렌더링
         ```
-<br><br>
 
-# Attribute Binding과 v-bind
+### Attribute Binding과 v-bind
 - HTML Attribute의 값을 Vue 상태와 연결할 때는 v-bind를 사용한다.
     ```html
     <button type="submit" :disabled="member.name === '' || member.age === null || member.age === ''">
         등록
     </button>
     ```
-<br><br>
 
-# 반응형 상태
-### ref()
+### 반응형 상태
+
+#### ref()
 - 값을 반응형 상태로 만들며 값을 담는 반응형 Ref 객체를 만든다.
 - `ref()`가 반환한 객체의 실제 값은 `.value`에 저장된다.
 - `<script setup>`의 JavaScript 코드에서 값을 읽거나 변경할 때는 .value를 사용한다.
@@ -176,7 +173,7 @@ vue/
         <p>{{ statusMessage }}</p>
     </template>
     ```
-### reactive()
+#### reactive()
 - 전달한 객체를 감싸는 반응형 Proxy 객체를 반환한다.
 - 주로 객체와 배열같은 JavaScript 객체 타입을 반응형 상태로 관리할 때 사용한다.
     - 독립된 값에는 ref()를 주로 사용하지만, ref()에도 객체와 배열을 저장할 수 있다.
@@ -200,9 +197,8 @@ vue/
         <p>{{ member.age }}</p>
     </template>
     ```
-<br><br>
 
-# Event 처리와 v-on
+### Event 처리와 v-on
 - 사용자가 Button을 Click하거나 Form을 Submit하면 Browser에서 Event가 발생하는데 v-on Directive로 DOM Event와 JavaScript 함수를 연결한다.
 ```html
 <script setup>
@@ -237,7 +233,7 @@ vue/
 </template>
 ```
 
-### Event Modifier
+#### Event Modifier
 ```text
 Event를 처리할 때 Browser의 기본 동작을 제어해야 하는 경우가 있다.
 예를 들어 HTML Form은 Submit하면 기본적으로 Page 이동이나 Reload가 발생할 수 있다.
@@ -250,9 +246,8 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
         <button type="submit">등록</button>
     </form>
     ```
-<br><br>
 
-# Form Data Binding과 v-model
+### Form Data Binding과 v-model
 - Input 값이 변경될 때 연결된 상태가 갱신되고, 상태를 변경하면 Form Element에도 반영된다.
     ```html
     <!-- 사용자가 Input에 입력하면 member.name이 변경되고 
@@ -264,11 +259,10 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
     <input v-model.trim="member.name">
     <input type="number" v-model.number="member.age">
     ```
----
----
 <br><br>
 
-# 조건부 렌더링
+# 03. 조건·반복 렌더링과 상태 처리
+### 조건부 렌더링
 - Vue에서는 상태에 따라 Element를 렌더링하거나 숨길 수 있다.
     - `v-if`: 조건식이 True일 때만 요소를 렌더링한다.
     - `v-else-if`와 `v-else`를 사용하면 여러 조건을 연결할 수 있다.
@@ -281,9 +275,8 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
         ```html
         <p v-show="members.length > 0">등록된 회원이 있습니다.</p>
         ```
-<br><br>
 
-# 반복 렌더링과 v-for
+### 반복 렌더링과 v-for
 - `v-for` Array의 각 데이터를 같은 구조로 반복해서 표시할 때 사용할 수 있다.
 - `:key` 로 각 Item을 구분할 수 있는 고유한 key를 지정한다.
         - Vue가 목록을 갱신할 때 각 DOM Node가 어떤 데이터에 해당하는지 추적할 수 있다.
@@ -330,7 +323,7 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
         </table>
     </template>
     ```
-### Array 변경과 화면 갱신
+#### Array 변경과 화면 갱신
 - members는 Array를 담고 있는 Ref 객체이므로 JavaScript에서 Array에 접근할 때 .value를 사용한다.
 ```html
 <script setup>
@@ -387,9 +380,8 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
     </table>
 </template>
 ```
-<br><br>
 
-# 계산된 상태와 computed()
+### 계산된 상태와 computed()
 - 기존 반응형 상태를 기반으로 계산된 값을 만들 때 사용한다.
 - 참조하는 반응형 상태가 변경되면 다음에 값이 필요할 때 다시 계산한다.
 - JavaScript에서는 .value로 접근하며, 템플릿에서는 생략한다.
@@ -445,9 +437,8 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
         </table>
     </template>
     ```
-<br><br>
 
-# 상태 변화를 감지하는 watch()
+### 상태 변화를 감지하는 watch()
 - 특정 반응형 상태의 변경을 감지하여 추가 작업을 실행할 때 사용
     ```javascript
     import { ref, watch } from 'vue'
@@ -465,15 +456,12 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
     ```
     - keyword가 변경되면 콜백 함수가 실행되며, newValue는 변경 후 값, oldValue는 변경 전 값을 의미한다.
     - 주로 상태 변경에 따른 API 호출, 로그 출력, 데이터 저장 등에 사용한다.
----
----
 <br><br>
 
-# Component와 데이터 흐름
+# 04. Component와 데이터 흐름
 - 기능이 늘어나면 하나의 SFC가 여러 역할을 담당하게 되므로 화면의 책임을 Component 단위로 나눌 수 있다.
-<br><br>
 
-# Props
+### Props
 - Props는 부모 컴포넌트에서 자식 컴포넌트로 데이터를 전달할 때 사용한다.
 - 부모에서는 일반 HTML Attribute처럼 값을 전달한다.
     ```html
@@ -523,9 +511,8 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
     ```
 - Props는 단방향 데이터 흐름을 따르므로 자식은 전달받은 데이터를 직접 변경하지 않는 것이 원칙이다.
 - 변경이 필요하면 emit()으로 부모에게 요청하고, 부모가 실제 데이터를 변경한다.
-<br><br>
 
-# Component Event와 Emit
+### Component Event와 Emit
 - `emit()`은 자식 컴포넌트에서 발생한 이벤트와 데이터를 부모 컴포넌트에 전달할 때 사용한다.
 - 자식 컴포넌트의 `<script setup>`에서는 `defineEmits()`로 부모에게 전달할 이벤트를 선언한다.
     ```html
@@ -570,11 +557,9 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
         <MemberTable :members="members" @delete="removeMember" />
     </template>
     ```
-<br><br>
 
-# Lifecycle과 Template Ref
-
-### Lifecycle
+### Lifecycle과 Template Ref
+#### Lifecycle
 - 컴포넌트가 생성되고, 화면에 연결되고, 갱신되고, 제거되는 과정
     ```text
     컴포넌트 생성
@@ -587,7 +572,7 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
     ```
 - 대표적으로 `onMounted()`는 Component가 DOM에 Mount된 뒤 실행할 작업을 등록한다.
 
-### Template Ref
+#### Template Ref
 - 특정 DOM 요소나 자식 컴포넌트에 직접 접근할 때 사용
     - 대표적으로 포커스 이동, 스크롤 이동, 요소의 크기 측정 등에 직접 접근이 필요
     ```html
@@ -610,9 +595,8 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
     - onMounted() : DOM 연결이 완료된 후 작업 실행
     - focus() : 해당 입력 요소에 커서 이동
     - ?. : 값이 null 또는 undefined가 아닐 때만 실행
-<br><br>
 
-# Slot
+### Slot
 - 부모 컴포넌트에서 작성한 템플릿 내용을 자식 컴포넌트의 지정된 위치에 삽입할 때 사용
     ```html
     <!-- 자식 컴포넌트 (BaseSection.vue) -->
@@ -634,13 +618,12 @@ JavaScript에서는 event.preventDefault()를 사용할 수 있다.
         <h2>회원 목록</h2>
     </section>
     ```
----
----
 <br><br>
 
-# Vue Router
+# 05. Vue Router와 애플리케이션 구조
+### Vue Router
 - URL에 따라 표시할 컴포넌트를 연결하고, 페이지 전체를 새로고침하지 않고 화면을 전환하는 기능을 제공한다.
-### 설치
+#### 설치
 ```bash
 npm install vue-router
 ```
