@@ -1,10 +1,5 @@
 <script setup>
-import {
-    onMounted,
-    reactive,
-    ref,
-    watch
-} from 'vue'
+import { onMounted, reactive, ref, watch } from 'vue'
 
 const props = defineProps({
     member: {
@@ -13,10 +8,7 @@ const props = defineProps({
     }
 })
 
-const emit = defineEmits([
-    'submit',
-    'cancel'
-])
+const emit = defineEmits(['submit', 'cancel'])
 
 const nameInput = ref(null)
 
@@ -45,6 +37,13 @@ onMounted(() => {
 })
 
 function submitForm() {
+    // 공백만 입력한 경우 등록 및 수정 방지
+    if (form.name === '') {
+        alert('회원 이름을 입력하세요.')
+        nameInput.value?.focus()
+        return
+    }
+    
     emit('submit', {
         name: form.name,
         age: form.age,
@@ -82,9 +81,9 @@ function submitForm() {
             <p>
                 <label for="member-region">지역</label>
                 <select id="member-region" v-model="form.region">
-                    <option value="대전">대전</option>
+                    <option value="서울">서울</option>
                     <option value="대구">대구</option>
-                    <option value="세종">세종</option>
+                    <option value="대전">대전</option>
                 </select>
             </p>
         </fieldset>
