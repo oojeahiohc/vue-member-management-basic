@@ -1,6 +1,13 @@
 <script setup>
 import { reactive, watch } from 'vue'
 
+// v-focus가 적용된 요소가 DOM에 연결되면 포커스를 이동한다.
+const vFocus = {
+    mounted(element) {
+        element.focus()
+    }
+}
+
 // 등록과 수정에서 같은 입력 폼을 사용한다.
 const props = defineProps({
     member: {
@@ -60,7 +67,7 @@ function submitForm() {
 
             <p>
                 <label for="member-name">회원 이름</label>
-                <input id="member-name" v-model.trim="form.name" type="text" required>
+                <input id="member-name" v-focus v-model.trim="form.name" type="text" required>
             </p>
 
             <p>

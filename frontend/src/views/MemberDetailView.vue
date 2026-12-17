@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
-
+import BasePanel from '../components/BasePanel.vue'
 import { getMember } from '../api/memberApi'
 
 const route = useRoute()
@@ -33,13 +33,15 @@ onMounted(loadMember)
 </script>
 
 <template>
-    <article>
-        <h2>회원 상세</h2>
+    <BasePanel aria-labelledby="member-detail-title">
+        <!-- 제목을 header Slot에 전달한다. -->
+        <template #header>
+            <h2 id="member-detail-title">회원 상세</h2>
+        </template>
 
+        <!-- 이름을 지정하지 않은 내용은 기본 Slot에 표시된다. -->
         <p v-if="loading">회원 정보를 불러오는 중입니다.</p>
-
         <p v-else-if="errorMessage" role="alert">{{ errorMessage }}</p>
-
         <dl v-else-if="member">
             <dt>번호</dt>
             <dd>{{ member.member_id }}</dd>
@@ -53,8 +55,10 @@ onMounted(loadMember)
             <dd>{{ member.region }}</dd>
         </dl>
 
-        <RouterLink v-if="member" :to="'/members/' + member.member_id + '/edit'">수정</RouterLink>
-
-        <RouterLink to="/members">목록</RouterLink>
-    </article>
+        <!-- 이동 링크를 footer Slot에 전달한다. -->
+        <template #footer>
+            <RouterLink v-if="member" :to="'/members/' + member.member_id + '/edit'">수정</RouterLink>
+            <RouterLink to="/members">목록</RouterLink>
+        </template>
+    </BasePanel>
 </template>
