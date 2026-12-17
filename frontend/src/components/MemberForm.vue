@@ -15,8 +15,6 @@ const props = defineProps({
 
 const emit = defineEmits(['submit'])
 
-// const nameInput = ref(null)
-
 const form = reactive({
     name: '',
     age: null,
@@ -37,15 +35,10 @@ watch(
     { immediate: true } // 초기 Render 시에도 Prop값을 Form에 반영한다.
 )
 
-/* onMounted(() => {
-    nameInput.value?.focus()
-}) */
-
 function submitForm() {
     // 공백만 입력한 경우 등록 및 수정 방지
     if (form.name === '') {
         alert('회원 이름을 입력하세요.')
-        // nameInput.value?.focus()
         return
     }
 
@@ -62,7 +55,6 @@ function submitForm() {
     <form @submit.prevent="submitForm">
         <fieldset>
             <legend>
-                <!-- {{ member ? '회원 수정' : '회원 등록' }} -->
                 회원 정보
             </legend>
 
@@ -95,12 +87,7 @@ function submitForm() {
         </fieldset>
 
         <button type="submit">
-            <!-- {{ member ? '수정' : '등록' }} -->
             {{ submitText }}
         </button>
-        <!-- 
-        <button v-if="member" type="button" @click="emit('cancel')">
-            수정 취소
-        </button> -->
     </form>
 </template>
