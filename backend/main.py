@@ -1,10 +1,13 @@
-from fastapi import FastAPI, HTTPException  # FastAPI 클래스 불러오기
+from fastapi import Depends, FastAPI, HTTPException  # FastAPI 클래스 불러오기
 from pydantic import BaseModel
 import sqlite3
 from fastapi.middleware.cors import CORSMiddleware
 
-# 1. FastAPI 애플리케이션 객체 생성
-app = FastAPI()  
+from auth import current_user, router as auth_router
+
+# 1. FastAPI Application 생성
+app = FastAPI()  # FastAPI 애플리케이션 객체 생성
+app.include_router(auth_router)
 
 
 # 2. Pydantic Model 정의
@@ -62,7 +65,7 @@ app.add_middleware(
 
 # 7. 전체 조회 API
 # GET /members 요청을 받으면 전체 회원 조회
-@app.get("/members")
+@app.get("/members", dependencies=[Depends(current_user)])
 def get_members():
     conn = get_connection()
     cursor = conn.cursor()
@@ -83,7 +86,7 @@ def get_members():
 
 # 8. 상세 조회 API
 # GET /members/{member_id} 요청을 받으면 특정 회원 조회
-@app.get("/members/{member_id}")
+@app.get("/members/{member_id}", dependencies=[Depends(current_user)])
 def get_member(member_id: int):
     conn = get_connection()
     cursor = conn.cursor()
@@ -109,7 +112,7 @@ def get_member(member_id: int):
 # 9. 등록 API
 # POST /members 요청을 받으면 새로운 회원 등록
 # 등록 성공 시 HTTP Status Code 201 반환
-@app.post("/members", status_code=201)
+@app.post("/members", status_code=201, dependencies=[Depends(current_user)])
 def create_member(member: MemberRequest):
     conn = get_connection()
     cursor = conn.cursor()
@@ -136,7 +139,7 @@ def create_member(member: MemberRequest):
 
 # 10. 수정 API
 # PUT /members/{member_id} 요청을 받으면 기존 회원 정보 수정
-@app.put("/members/{member_id}")
+@app.put("/members/{member_id}", dependencies=[Depends(current_user)])
 def update_member(member_id: int, member: MemberRequest):
     conn = get_connection()
     cursor = conn.cursor()
@@ -162,7 +165,7 @@ def update_member(member_id: int, member: MemberRequest):
 
 # 11. 삭제 API
 # DELETE /members/{member_id} 요청을 받으면 해당 회원 삭제
-@app.delete("/members/{member_id}")
+@app.delete("/members/{member_id}", dependencies=[Depends(current_user)])
 def delete_member(member_id: int):
     conn = get_connection()
     cursor = conn.cursor()
